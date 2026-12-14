@@ -1,0 +1,27 @@
+Usuarios de prueba
+------------
+Coordinador:
+------------------
+Usuario: jhonny.castillov@gmail.com
+Contraseña: jhonny123
+---------------------------------------
+
+------------
+Practicante:
+------------------
+Usuario: eder.barrera
+Contraseña: Colt1911@
+
+Usuario: katherin.lumes
+Contraseña: katherin123
+
+Usuario: didier.bolano
+Contraseña: didier123
+---------------------------------------
+
+---------
+Profesor:
+-------------
+Usuario: juan.perez
+Contraseña: juan1234
+---------------------------------------

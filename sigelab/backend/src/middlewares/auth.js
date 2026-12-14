@@ -1,0 +1,27 @@
+const jwt = require('jsonwebtoken');
+
+// Exige un token JWT válido en el header:  Authorization: Bearer <token>
+function verificarToken(req, res, next) {
+  const [tipo, token] = (req.headers.authorization || '').split(' ');
+  if (tipo !== 'Bearer' || !token) {
+    return res.status(401).json({ error: 'Token requerido' });
+  }
+  try {
+    req.usuario = jwt.verify(token, process.env.JWT_SECRET); // { id, rol, nombre }
+    next();
+  } catch {
+    return res.status(401).json({ error: 'Token inválido o expirado' });
+  }
+}
+
+// Restringe una ruta a ciertos roles:  permitirRoles('coordinador', 'practicante')
+function permitirRoles(...roles) {
+  return (req, res, next) => {
+    if (!req.usuario || !roles.includes(req.usuario.rol)) {
+      return res.status(403).json({ error: 'No tienes permiso para esta acción' });
+    }
+    next();
+  };
+}
+
+module.exports = { verificarToken, permitirRoles };
